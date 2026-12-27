@@ -1,1 +1,1 @@
-faa71c95639a7e1f7f7b3c4d1512b35ee8c3919342581540357d0a28477b39e0  Morphe-Manager-Extended-2.8.6.apk
+2cbaa3474ea9a0470e99fb12496563b636bcfeb56bbbf09ffc34f2547f78fe37  Patch-Manager-Extended-2.8.7.apk

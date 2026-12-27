@@ -1,5 +1,17 @@
 # Français
 
+## 2.8.7 — 2026-12-27
+
+- Mise à jour automatique vers la base officielle stable, modifications établies réappliquées et contrôles du bot réussis.
+
+# English
+
+## 2.8.7 — 2026-12-27
+
+- Automatic update to the stable official base, established modifications reapplied and bot checks passed.
+
+# Français
+
 ## Patch Manager Extended 2.8.7 — nouveau nom, même application
 
 - Changement de nom pour des raisons légales et par respect pour le projet Morphe : Morphe Manager Extended devient Patch Manager Extended. C’est la même application, avec le même paquet et la même signature, donc la mise à jour s’installe par-dessus sans désinstaller et sans perdre la configuration. Cette entrée garde la trace du changement et du respect dû au projet d’origine.
