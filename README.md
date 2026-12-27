@@ -25,7 +25,7 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 
 ![Aperçu](preview-fr.png)
 
-[Vitrine](https://albatrozx.github.io/Morphe-Manager-Extended/) · [Télécharger](https://github.com/AlbatrozX/Morphe-Manager-Extended/releases/latest) · [Structure réelle et limitations](docs/ARCHITECTURE.md)
+[Vitrine](https://albatrozx.github.io/Patch-Manager-Extended/) · [Télécharger](https://github.com/AlbatrozX/Patch-Manager-Extended/releases/latest) · [Structure réelle et limitations](docs/ARCHITECTURE.md)
 
 ## Installation simple et sécurité (débutants)
 
@@ -45,7 +45,7 @@ Licence : GPL-3.0 (base Morphe Manager), MicroG RE Apache-2.0.
 4. Si YouTube dit que MicroG n'est pas recommandé et que l'écran confirme bien MicroG RE Lite installé depuis Extended, appuie sur « Ignorer ». Sinon, ne désinstalle rien et reviens dans Extended.
 5. Ne désactive jamais Play Protect. Si Android bloque un fichier comme nuisible, arrête-toi, supprime-le et retélécharge-le depuis GitHub AlbatrozX.
 
-Projet indépendant, non affilié à Morphe, microG, ReVanced, Google ou YouTube. Le nom Morphe reste utilisé de façon descriptive pour indiquer la base ; un renommage complet reste une décision d'AlbatrozX à valider. `libpot.so` et l'API PoToken Morphe sont fermés et absents de Lite : la lecture peut bufferiser ou s'arrêter, le MicroG officiel reste l'option PoToken complète. Base MicroG 8.0.0 : présence des correctifs de sécurité microG 0.3.19 non confirmée, préfère l'officiel à jour pour un usage sensible.
+Projet indépendant, non affilié à Morphe, microG, ReVanced, Google ou YouTube. Le nom Morphe reste utilisé de façon descriptive pour indiquer la base ; le renommage complet du dépôt et de la vitrine en Patch Manager Extended est fait, par principe et pour des raisons légales. `libpot.so` et l'API PoToken Morphe sont fermés et absents de Lite : la lecture peut bufferiser ou s'arrêter, le MicroG officiel reste l'option PoToken complète. Base MicroG 8.0.0 : présence des correctifs de sécurité microG 0.3.19 non confirmée, préfère l'officiel à jour pour un usage sensible.
 
 Certificat de signature AlbatrozX (Manager et Lite) : `9421d43c86a4497bdd3b3d9fe89dcee35f39b18195b31ea5ad16621e31c7af5e`.
 
@@ -74,7 +74,7 @@ License: GPL-3.0 (Morphe Manager base), MicroG RE Apache-2.0.
 
 ![Preview](preview-en.png)
 
-[Showcase](https://albatrozx.github.io/Morphe-Manager-Extended/) · [Download](https://github.com/AlbatrozX/Morphe-Manager-Extended/releases/latest) · [Real structure and limitations](docs/ARCHITECTURE.md)
+[Showcase](https://albatrozx.github.io/Patch-Manager-Extended/) · [Download](https://github.com/AlbatrozX/Patch-Manager-Extended/releases/latest) · [Real structure and limitations](docs/ARCHITECTURE.md)
 
 ## Easy install and safety (beginners)
 
