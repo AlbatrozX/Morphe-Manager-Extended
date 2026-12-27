@@ -339,7 +339,7 @@ private fun optimalConfigJson(context: Context): String {
         .put("auto_select_all_patches", false)
         .put("preselection", "recommended")
         .put("sources", JSONObject()
-            .put("manager", "https://github.com/AlbatrozX/Morphe-Manager-Extended")
+            .put("manager", "https://github.com/AlbatrozX/Patch-Manager-Extended")
             .put("microg_lite", "https://github.com/AlbatrozX/MicroG-RE-Lite"))
         .toString(2)
 }
