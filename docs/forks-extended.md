@@ -1,6 +1,6 @@
 # Morphe Extended Duo — forks intégrés, séparément
 
-Ordre suivi, vision Lucas : 1) Morphe Manager compilé avec ses forks = nouvelle version Morphe Manager Extended ; 2) en parallèle MicroG RE compilé avec ses forks/maintenance = nouvelle version MicroG RE Extended ; 3) fusion des deux nouvelles versions en une seule grosse nouvelle version Morphe Extended Duo.
+Ordre suivi, vision AlbatrozX : 1) Morphe Manager compilé avec ses forks = nouvelle version Morphe Manager Extended ; 2) en parallèle MicroG RE compilé avec ses forks/maintenance = nouvelle version MicroG RE Extended ; 3) fusion des deux nouvelles versions en une seule grosse nouvelle version Morphe Extended Duo.
 
 ## 1. Morphe Manager Extended
 
@@ -42,6 +42,6 @@ Base officielle : MorpheApp/MicroG-RE 7.6.2 stable arm64-v8a, Apache-2.0. Packag
 
 Les deux nouvelles versions Extended sont embarquées dans une seule APK mixte Morphe Extended Duo (`com.albatrozx.morpheextendedduo`), interface commune, canaux stable/preview indépendants, script de compatibilité, compilation automatique à chaque changement amont.
 
-Signatures : clés stables propres Lucas pour Duo et versions Extended. Rupture avec les signatures officielles acceptée par Lucas : désinstaller les versions officielles, perte données/comptes MicroG et réglages Morphe non sauvegardés, puis mises à jour Extended par-dessus sans réinstaller.
+Signatures : clés stables propres AlbatrozX pour Duo et versions Extended. Rupture avec les signatures officielles acceptée par AlbatrozX : désinstaller les versions officielles, perte données/comptes MicroG et réglages Morphe non sauvegardés, puis mises à jour Extended par-dessus sans réinstaller.
 
-Aucun YouTube patché intégré ni distribué. Rien publié sur GitHub sans go de Lucas.
+Aucun YouTube patché intégré ni distribué. Rien publié sur GitHub sans go de AlbatrozX.

@@ -1,6 +1,6 @@
 # MicroG RE — audit forks / maintenance (24 déc. 2026)
 
-Verdict rigoureux : **aucun patch fork intégré dans l'APK embarquée**. Raison signature : MicroG RE officiel est signé `0b6c9515…43e7`, package `app.revanced.android.gms`. Recompiler MicroG avec un patch fork imposerait la clé Lucas : plus de mise à jour par-dessus l'officiel, désinstallation/perte de données probable, risque de rejet par les applis qui vérifient la signature. Les optimisations ne sont adoptées que lorsqu'elles sont fusionnées en amont MorpheApp/MicroG-RE, puis récupérées par la compilation automatique.
+Verdict rigoureux : **aucun patch fork intégré dans l'APK embarquée**. Raison signature : MicroG RE officiel est signé `0b6c9515…43e7`, package `app.revanced.android.gms`. Recompiler MicroG avec un patch fork imposerait la clé AlbatrozX : plus de mise à jour par-dessus l'officiel, désinstallation/perte de données probable, risque de rejet par les applis qui vérifient la signature. Les optimisations ne sont adoptées que lorsqu'elles sont fusionnées en amont MorpheApp/MicroG-RE, puis récupérées par la compilation automatique.
 
 Forks vérifiés :
 - `fangkampanat/MicroG-RE-BYD` : retiré, correctifs Maps déjà fusionnés en amont (PR #272), utiliser l'officiel.

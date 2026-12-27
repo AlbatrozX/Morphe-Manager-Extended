@@ -324,7 +324,7 @@ if "duoMicroGVariant" not in _cs:
     _cs = _cs.replace("import androidx.compose.ui.platform.LocalDensity",
         "import android.content.Context\nimport android.content.pm.PackageManager\nimport androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.platform.LocalDensity", 1)
     helper = '''
-/** Extended : variante MicroG installée (officiel Morphe, Lite Lucas, autre, absente). */
+/** Extended : variante MicroG installée (officiel Morphe, Lite AlbatrozX, autre, absente). */
 private fun duoMicroGVariant(context: Context): String = runCatching {
     val flags = PackageManager.GET_SIGNING_CERTIFICATES
     val info = context.packageManager.getPackageInfo("app.morphe.android.gms", flags)

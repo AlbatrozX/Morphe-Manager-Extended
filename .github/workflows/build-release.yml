@@ -17,10 +17,9 @@ on:
     - cron: "17 5 * * *"
 concurrency:
   group: build-duo-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+  cancel-in-progress: false
 permissions:
   contents: read
-  packages: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -68,9 +67,7 @@ jobs:
             V=$(python3 -c "import sys; a=sys.argv[1].split('.'); a[-1]=str(int(a[-1])+1); print('.'.join(a))" "$V")
             CODE=$((CODE+1)); printf '%s\n%s\n' "$V" "$CODE" > bot/version.txt
           fi
-          if [ "$PUBLISH" = "true" ] && gh release view "manager-v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "::error::Release manager-v$V déjà publiée, publication automatique refusée"; exit 1
-          fi
+          # Reprise idempotente : une release existante sera complétée, pas dupliquée.
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
           echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
           echo "version=$V" >> "$GITHUB_OUTPUT"
@@ -216,7 +213,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: morphe-manager-extended-unsigned
-      - name: Signer avec la clé stable de Lucas (environnement release seulement)
+      - name: Signer avec la clé stable de AlbatrozX (environnement release seulement)
         env:
           MANAGER_KEYSTORE_BASE64: ${{ secrets.MANAGER_KEYSTORE_BASE64 }}
           MANAGER_KEYSTORE_PASSWORD: ${{ secrets.MANAGER_KEYSTORE_PASSWORD }}
@@ -265,25 +262,25 @@ jobs:
 
           Morphe Manager Extended $VERSION, basée sur Morphe Manager officielle $REF et MicroG RE officielle $MREF.
 
-          - Modifications établies de Lucas réappliquées automatiquement par le bot.
-          - MicroG RE Lite par défaut, PotHelper officiel en bouton séparé.
+          - Modifications établies de AlbatrozX réappliquées automatiquement par le bot.
+          - MicroG RE Lite par défaut, PotHelper archivé seulement en ancien parcours séparé.
           - Signature stable identique aux versions précédentes : installation par-dessus sans désinstaller.
           - SHA-256 : \`$SHA\`
 
-          Préparé avec l'aide d'une IA et testé par moi-même.
+          Modifications établies préparées avec l'aide d'une IA et testées par AlbatrozX ; cette version a été compilée et publiée automatiquement après contrôles du bot.
 
           # English
 
           Morphe Manager Extended $VERSION, based on official Morphe Manager $REF and official MicroG RE $MREF.
 
-          - Lucas's established modifications reapplied automatically by the bot.
-          - MicroG RE Lite by default, official PotHelper as a separate button.
+          - AlbatrozX's established modifications reapplied automatically by the bot.
+          - MicroG RE Lite by default, archived PotHelper only as a separate legacy option.
           - Same stable signature as previous versions: installs over them without uninstalling.
           - SHA-256: \`$SHA\`
 
-          Prepared with the help of an AI and tested by myself.
+          Established modifications prepared with the help of an AI and tested by AlbatrozX; this version was built and published automatically after bot checks.
           EOF
-          gh release create "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Morphe Manager Extended $VERSION" --notes-file notes.md
+          if gh release view "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release upload "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber; gh release edit "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" --title "Morphe Manager Extended $VERSION" --notes-file notes.md; else gh release create "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --title "Morphe Manager Extended $VERSION" --notes-file notes.md; fi
           OLD=$(cat VERSION)
           python3 - <<'PY'
           import json,os,datetime,pathlib
@@ -294,12 +291,22 @@ jobs:
           pathlib.Path('bot/version.txt').write_text(v+'\n'+os.environ['CODE']+'\n')
           pathlib.Path('bot/upstream-refs.txt').write_text(f"morphe={os.environ['REF']}\nmicrog={os.environ['MREF']}\n")
           PY
-          if [ "$OLD" != "$VERSION" ]; then sed -i "s/$OLD/$VERSION/g" index.html README.md CHANGELOG.md || true; fi
+          python3 - <<'PY2'
+          import os,pathlib,re,datetime
+          old=os.environ.get('OLD','');v=os.environ['VERSION']
+          for f in ['index.html','README.md']:
+           p=pathlib.Path(f);p.write_text(re.sub(re.escape(old),v,p.read_text())) if old and old!=v else None
+          c=pathlib.Path('CHANGELOG.md');txt=c.read_text()
+          if f'## {v}' not in txt:
+           entry=f"# Français\n\n## {v} — {datetime.date.today().isoformat()}\n\n- Mise à jour automatique vers la base officielle stable, modifications établies réappliquées et contrôles du bot réussis.\n\n# English\n\n## {v} — {datetime.date.today().isoformat()}\n\n- Automatic update to the stable official base, established modifications reapplied and bot checks passed.\n\n"
+           c.write_text(entry+txt)
+          s=pathlib.Path('sitemap.xml');s.write_text(re.sub(r'<lastmod>[^<]+</lastmod>',f'<lastmod>{datetime.date.today().isoformat()}</lastmod>',s.read_text()))
+          PY2
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add duo-release-stable.json duo-release-preview.json VERSION SHA256SUMS.txt bot/version.txt bot/upstream-refs.txt index.html README.md CHANGELOG.md
+          git add duo-release-stable.json duo-release-preview.json VERSION SHA256SUMS.txt bot/version.txt bot/upstream-refs.txt index.html README.md CHANGELOG.md sitemap.xml
           git commit -m "Morphe Manager Extended $VERSION automatique (Morphe $REF, MicroG RE $MREF) [skip ci]"
-          git fetch origin main; git rebase origin/main; git push origin HEAD:main
+          git fetch origin main; git rebase origin/main; git push origin HEAD:main; gh release edit "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false
   alert:
     name: Alerte visible en cas d'échec
     needs: [build, sign-release]
@@ -315,7 +322,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          TITLE="Bot Morphe Manager Extended en échec : rien de cassé publié"
-          BODY="Le bot automatique a échoué avant publication complète. La version publique actuelle reste en place. Détail : $RUN_URL"
+          TITLE="Bot Morphe Manager Extended en échec : vérifier la publication"
+          BODY="Le bot automatique a échoué. Vérifier si une release brouillon ou partielle existe avant de relancer. Détail : $RUN_URL"
           NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"Bot Morphe Manager Extended en échec\"" --json number --jq '.[0].number // empty')
           if [ -n "$NUM" ]; then gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"; fi

@@ -1,7 +1,7 @@
 /*
- * Morphe Manager Extended — fork Lucas, non officiel.
+ * Morphe Manager Extended — fork AlbatrozX, non officiel.
  * Section MicroG RE intégrée à l'interface Morphe Manager classique :
- * statut, installation de MicroG RE Lite par défaut (projet de Lucas, téléchargée
+ * statut, installation de MicroG RE Lite par défaut (projet de AlbatrozX, téléchargée
  * depuis son GitHub avec empreinte SHA-256 vérifiée), MicroG RE officiel embarqué
  * uniquement en secours dans les paramètres avancés / retour arrière, applications
  * stables, sélection des patchs preview conservée, et accès à la vraie interface
@@ -98,7 +98,7 @@ private suspend fun latestLite(): Array<String?> = withContext(Dispatchers.IO) {
 }
 
 private const val OFFICIAL_MICROG_CERT_SHA256 = "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7"
-// MicroG RE Lite / Extended signed by Lucas: recognized as a valid variant by
+// MicroG RE Lite / Extended signed by AlbatrozX: recognized as a valid variant by
 // Morphe Manager Extended, whether installed from here or manually from Files.
 private const val LITE_MICROG_CERT_SHA256 = "9421d43c86a4497bdd3b3d9fe89dcee35f39b18195b31ea5ad16621e31c7af5e"
 private data class MicroGStatus(
@@ -120,7 +120,7 @@ private fun readStatus(context: Context, pkg: String = MICROG_PKG): MicroGStatus
         @Suppress("DEPRECATION") context.packageManager.getPackageInfo(pkg, flags)
     }
     // Two recognized variants: official Morphe-signed MicroG RE, and
-    // MicroG RE Lite signed by Lucas. Official YouTube/YouTube Music patches
+    // MicroG RE Lite signed by AlbatrozX. Official YouTube/YouTube Music patches
     // still only accept the official certificate, but Lite is a valid,
     // recognized installation here and must not be treated as an error.
     val certs = if (Build.VERSION.SDK_INT >= 28) {
@@ -269,14 +269,14 @@ private suspend fun downloadTo(context: Context, url: String, name: String, expe
 
 /**
  * Installation par défaut quand aucun MicroG n'est installé : MicroG RE Lite,
- * le projet de Lucas lié à son GitHub (AlbatrozX/MicroG-RE-Lite), téléchargée
+ * le projet de AlbatrozX lié à son GitHub (AlbatrozX/MicroG-RE-Lite), téléchargée
  * depuis son flux public avec empreinte SHA-256 vérifiée. Jamais le MicroG RE
  * officiel embarqué en silence : celui-ci reste un secours explicite dans les
  * paramètres avancés / retour arrière.
  */
 private suspend fun downloadLite(context: Context): File {
     val (liteVer, _, url, sha) = latestLite()
-    check(!url.isNullOrBlank()) { "MicroG RE Lite introuvable dans le flux GitHub de Lucas" }
+    check(!url.isNullOrBlank()) { "MicroG RE Lite introuvable dans le flux GitHub de AlbatrozX" }
     val name = "microg-re-lite-${liteVer ?: "latest"}.apk"
     return downloadTo(context, url, name, sha)
 }
@@ -473,7 +473,7 @@ fun MicroGPage(
             text = {
                 Text(
                     "Version installée : ${status.versionName ?: "non installé"}\n" +
-                        "Variante : ${when { status.official -> "MicroG RE officiel reconnu"; status.lite -> "MicroG RE Lite reconnu (signature Lucas)"; status.installed -> "signature inconnue"; else -> "non installé" }}\n" +
+                        "Variante : ${when { status.official -> "MicroG RE officiel reconnu"; status.lite -> "MicroG RE Lite reconnu (signature AlbatrozX)"; status.installed -> "signature inconnue"; else -> "non installé" }}\n" +
                         "" +
                         "Package : $MICROG_PKG\n" +
                         "Patchs preview : sélectionnables dans Sources"
@@ -539,7 +539,7 @@ fun MicroGPage(
                             Text(
                                 when {
                                     status.official -> "Installé : ${status.versionName ?: "?"}"
-                                    status.lite -> "Installé : ${status.versionName ?: "?"} (signature Lucas)"
+                                    status.lite -> "Installé : ${status.versionName ?: "?"} (signature AlbatrozX)"
                                     status.installed -> "Installé, mais signature ni officielle ni Lite : ${status.versionName ?: "?"}"
                                     else -> "Non installé : YouTube et YouTube Music patchés exigent MicroG d'abord"
                                 },
@@ -582,7 +582,7 @@ fun MicroGPage(
                         if (!status.installed) Button(
                             enabled = !busy,
                             onClick = {
-                                busy = true; message = "Téléchargement de MicroG RE Lite depuis le GitHub de Lucas, empreinte SHA-256 vérifiée…"
+                                busy = true; message = "Téléchargement de MicroG RE Lite depuis le GitHub de AlbatrozX, empreinte SHA-256 vérifiée…"
                                 scope.launch {
                                     runCatching {
                                         val file = downloadLite(context)
@@ -651,7 +651,7 @@ fun MicroGPage(
                     Text(
                         text = "Compatibilité Morphe / patchs : " + when {
                             status.official -> "MicroG RE officiel reconnu, compatible avec les patchs YouTube / YouTube Music."
-                            status.lite -> "MicroG RE Lite reconnue (signature Lucas), application complémentaire liée à Morphe Manager Extended ; si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec Lite : appuie sur « Ignorer », ne désinstalle pas MicroG."
+                            status.lite -> "MicroG RE Lite reconnue (signature AlbatrozX), application complémentaire liée à Morphe Manager Extended ; si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec Lite : appuie sur « Ignorer », ne désinstalle pas MicroG."
                             status.installed -> "signature ni officielle ni Lite, les patchs YouTube risquent de la rejeter."
                             else -> "aucun MicroG installé, installe MicroG RE Lite ci-dessus avant de patcher YouTube / YouTube Music."
                         },
@@ -754,7 +754,7 @@ fun MicroGPage(
                     Column(modifier = Modifier.padding(Defaults.SpaceLarge), verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
                         Text(
                             if (!status.installed)
-                                "Installe MicroG RE Lite ci-dessus avant YouTube / YouTube Music patchés. C’est le projet de Lucas, lié à son GitHub. Si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec Lite : appuie sur « Ignorer » et ne désinstalle pas MicroG. Le MicroG RE officiel (Morphe MicroG) reste disponible en secours dans les paramètres avancés en bas de cet écran."
+                                "Installe MicroG RE Lite ci-dessus avant YouTube / YouTube Music patchés. C’est le projet de AlbatrozX, lié à son GitHub. Si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec Lite : appuie sur « Ignorer » et ne désinstalle pas MicroG. Le MicroG RE officiel (Morphe MicroG) reste disponible en secours dans les paramètres avancés en bas de cet écran."
                             else
 "Signature ni officielle ni Lite : YouTube patché risque de le rejeter. Désinstaller peut effacer les comptes MicroG.",
                             style = MaterialTheme.typography.bodyMedium
@@ -810,7 +810,7 @@ fun MicroGPage(
                 }
             }
 
-            SettingsSection(title = "PoToken (PotHelper)", icon = MaterialSymbols.Rounded.Key) {
+            SettingsSection(title = "PoToken — ancien parcours PotHelper archivé", icon = MaterialSymbols.Rounded.Key) {
                 SettingsGroup {
                     InfoRow(
                         MaterialSymbols.Rounded.Info,
@@ -836,7 +836,7 @@ fun MicroGPage(
                             }
                         },
                         icon = MaterialSymbols.Rounded.Install_mobile,
-                        title = if (potStatus.installed) "Mettre à jour / réinstaller PotHelper" else "Installer PotHelper (PoToken)",
+                        title = if (potStatus.installed) "PotHelper archivé installé" else "Installer PotHelper archivé (ancien parcours)",
                         subtitle = "Depuis la source officielle MorpheApp/PotHelper, empreinte SHA-256 vérifiée"
                     )
                     if (potStatus.installed) {
@@ -923,23 +923,14 @@ fun MicroGPage(
                                             context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                                         }
                                         !readStatus(context).installed -> {
-                                            message = "Étape 2 : téléchargement de MicroG RE Lite depuis le GitHub de Lucas, empreinte SHA-256 vérifiée…"
+                                            message = "Étape 2 : téléchargement de MicroG RE Lite depuis le GitHub de AlbatrozX, empreinte SHA-256 vérifiée…"
                                             val file = downloadLite(context)
                                             message = "Étape 2 : installe MicroG RE Lite, puis reviens appuyer sur « Tout préparer »."
                                             installApkFile(context, file)
                                         }
-                                        !readStatus(context, POT_HELPER_PKG).installed -> {
-                                            message = "Étape 3 : téléchargement PotHelper officiel…"
-                                            val (tag, url, digest) = latestPotHelper()
-                                            if (url != null) {
-                                                val file = downloadTo(context, url, "pot-helper-$tag.apk", digest)
-                                                message = "Étape 3 : installe PotHelper, puis reviens ici."
-                                                installApkFile(context, file)
-                                            } else message = "PotHelper introuvable en amont, le reste est prêt."
-                                        }
                                         else -> {
                                             checkMicroGUpdate(manual = false)
-                                            message = "Tout est prêt : MicroG reconnu, PotHelper présent, mises à jour hebdomadaires actives, version recommandée sélectionnée automatiquement et téléchargement en arrière-plan. Choisis YouTube dans Applications pour patcher."
+                                            message = "Tout est prêt : MicroG reconnu, mises à jour hebdomadaires actives, version recommandée sélectionnée automatiquement et téléchargement en arrière-plan. Choisis YouTube dans Applications pour patcher."
                                         }
                                     }
                                 }.onFailure { message = "Préparation impossible : ${it.message}" }

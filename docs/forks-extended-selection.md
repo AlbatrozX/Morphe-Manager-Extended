@@ -1,6 +1,6 @@
 # Morphe Extended Duo — sélection forks à intégrer (24 déc. 2026)
 
-Objectif Lucas : nouvelle application, bases/blocs officiels Morphe Manager + MicroG RE, forks cherchés et intégrés pour chacun, signatures stables propres Extended. Rupture signature officielle acceptée dans la tâche, migration à avertir : désinstallation des versions officielles, perte données/comptes MicroG et réglages/keystore Morphe si non sauvegardés, puis mises à jour Extended par-dessus avec clé Lucas stable.
+Objectif AlbatrozX : nouvelle application, bases/blocs officiels Morphe Manager + MicroG RE, forks cherchés et intégrés pour chacun, signatures stables propres Extended. Rupture signature officielle acceptée dans la tâche, migration à avertir : désinstallation des versions officielles, perte données/comptes MicroG et réglages/keystore Morphe si non sauvegardés, puis mises à jour Extended par-dessus avec clé AlbatrozX stable.
 
 ## Morphe Manager Extended — base MorpheApp/morphe-manager 2.12.0 stable, GPL-3.0 + NOTICE
 
@@ -25,6 +25,6 @@ Objectif Lucas : nouvelle application, bases/blocs officiels Morphe Manager + Mi
 - **Utsavrajputt/MicroG-24** : correctifs Realme/OPPO/OnePlus, auto-update maison — non pertinent Samsung, refusé.
 
 ## Compilation Extended — bloquée en attente accord explicite
-Le contenu cloné Morphe/MicroG a échoué un contrôle de risque d'exécution : compiler exécute le code des repos/forks pendant le build. Aucune compilation Extended, aucun git/build/test dans les clones, tant que Lucas n'a pas dit explicitement, après cet avertissement, de continuer la compilation des versions Extended avec patchs forks ci-dessus et rupture de signature officielle/migration.
+Le contenu cloné Morphe/MicroG a échoué un contrôle de risque d'exécution : compiler exécute le code des repos/forks pendant le build. Aucune compilation Extended, aucun git/build/test dans les clones, tant que AlbatrozX n'a pas dit explicitement, après cet avertissement, de continuer la compilation des versions Extended avec patchs forks ci-dessus et rupture de signature officielle/migration.
 
-Plan dès accord : 1) Morphe Manager Extended = base officielle + patchs BlazeFTL sûrs adaptés, package propre, clé Lucas stable ; 2) MicroG RE Extended = base officielle recompilée clé Lucas stable, package app.revanced.android.gms conservé pour reconnaissance par les applis patchées ; 3) Duo 1.2.0 embarquant les deux Extended + helper optionnel, même clé Duo, versionCode croissant ; 4) vérification package/permissions/signatures/contenu ; 5) rien publié GitHub sans go, aucun YouTube patché.
+Plan dès accord : 1) Morphe Manager Extended = base officielle + patchs BlazeFTL sûrs adaptés, package propre, clé AlbatrozX stable ; 2) MicroG RE Extended = base officielle recompilée clé AlbatrozX stable, package app.revanced.android.gms conservé pour reconnaissance par les applis patchées ; 3) Duo 1.2.0 embarquant les deux Extended + helper optionnel, même clé Duo, versionCode croissant ; 4) vérification package/permissions/signatures/contenu ; 5) rien publié GitHub sans go, aucun YouTube patché.
