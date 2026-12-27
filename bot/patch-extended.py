@@ -51,7 +51,7 @@ if not open(__file__, encoding="utf-8").read().rstrip().endswith("main()"):
     sys.exit("error: patch.py is truncated (bad copy/paste); re-upload the file itself")
 
 FORK_APP_ID = "app.morphe.manager"
-FORK_APP_NAME = "Morphe Manager Extended"
+FORK_APP_NAME = "Patch Manager Extended"
 FORK_REPO = os.environ.get("FORK_REPO", "").strip()
 DEFAULT_UPSTREAM_APP_ID = "app.morphe.manager"
 

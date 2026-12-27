@@ -43,11 +43,11 @@ _bs = _re.sub(r'        // VersionCode derived.*?versionCode = timestampVersionC
 if 'applicationId = "com.albatrozx.morpheextendedduo"' not in _bs or f'versionName = "{DUO_VERSION}"' not in _bs or f"versionCode = {DUO_CODE}" not in _bs:
     sys.exit("identité ou version Extended non appliquée dans build.gradle.kts (format amont changé ?), rien ne doit être compilé")
 _bg.write_text(_bs, encoding="utf-8")
-print(f"package Morphe Manager Extended com.albatrozx.morpheextendedduo, version {DUO_VERSION} ({DUO_CODE})")
+print(f"package Patch Manager Extended com.albatrozx.morpheextendedduo, version {DUO_VERSION} ({DUO_CODE})")
 _st = root / "app/src/main/res/values/strings.xml"
 _ss = _st.read_text(encoding="utf-8")
-_ss = _re.sub(r'(<string name="app_name"[^>]*>)[^<]*(</string>)', r'\g<1>Morphe Manager Extended\g<2>', _ss, count=1)
-if ">Morphe Manager Extended</string>" not in _ss:
+_ss = _re.sub(r'(<string name="app_name"[^>]*>)[^<]*(</string>)', r'\g<1>Patch Manager Extended\g<2>', _ss, count=1)
+if ">Patch Manager Extended</string>" not in _ss:
     sys.exit("nom d'application Extended non appliqué dans strings.xml (format amont changé ?)")
 _st.write_text(_ss, encoding="utf-8")
 
@@ -106,9 +106,9 @@ patch("app/src/main/java/app/morphe/manager/util/Constants.kt", [
     ('const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/morphe-manager"',
      'const val MANAGER_REPO_URL = "https://$GITHUB_HOST/AlbatrozX/Morphe-Manager-Extended"'),
     ('const val MANAGER_RELEASE_JSON_URL = "$MANAGER_RAW_URL/main/app-release.json"',
-     'const val MANAGER_RELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Morphe-Manager-Extended/refs/heads/main/duo-release-stable.json"'),
+     'const val MANAGER_RELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Morphe-Manager-Extended/refs/heads/main/patch-release-stable.json"'),
     ('const val MANAGER_PRERELEASE_JSON_URL = "$MANAGER_RAW_URL/dev/app-release.json"',
-     'const val MANAGER_PRERELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Morphe-Manager-Extended/refs/heads/main/duo-release-stable.json"'),
+     'const val MANAGER_PRERELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Morphe-Manager-Extended/refs/heads/main/patch-release-stable.json"'),
 ])
 
 _rel = root / "app/src/main/java/app/morphe/manager/network/api/ReleaseAPI.kt"
@@ -133,7 +133,7 @@ print("self-update Duo : canal GitHub AlbatrozX/Morphe-Manager-Extended, repli o
 
 # Annonce mise a jour accueil Extended, comme l'origine : verification au
 # lancement toujours (meme si autoUpdates OFF), bandeau en haut avec la
-# version Morphe Manager Extended trouvee, clic = details/changelog.
+# version Patch Manager Extended trouvee, clic = details/changelog.
 patch("app/src/main/java/app/morphe/manager/ui/viewmodel/HomeViewModel.kt", [
     ("            if (prefs.autoUpdates.get().checksOnLaunch) checkForManagerUpdates()\n",
      "            // Extended : annonce de mise à jour sur l’accueil, vérification au lancement toujours.\n            checkForManagerUpdates()\n"),
@@ -142,7 +142,7 @@ patch("app/src/main/java/app/morphe/manager/ui/screen/home/HomeNotifications.kt"
     ("    val managerUpdate: AlertState,\n",
      "    val managerUpdate: AlertState,\n    val managerUpdateVersion: String? = null,\n"),
     ("            title = stringResource(R.string.home_update_available),\n            subtitle = stringResource(R.string.home_update_available_subtitle)\n",
-     "            title = \"Mise à jour Morphe Manager Extended disponible\",\n            subtitle = notifications.managerUpdateVersion?.let { \"Version $it prête à installer\" } ?: stringResource(R.string.home_update_available_subtitle)\n"),
+     "            title = \"Mise à jour Patch Manager Extended disponible\",\n            subtitle = notifications.managerUpdateVersion?.let { \"Version $it prête à installer\" } ?: stringResource(R.string.home_update_available_subtitle)\n"),
 ])
 patch("app/src/main/java/app/morphe/manager/ui/screen/HomeScreen.kt", [
     ("        ) { showUpdateDetailsDialog.value = true },\n",

@@ -1,5 +1,23 @@
 # Français
 
+## Patch Manager Extended 2.8.7 — nouveau nom, même application
+
+- Changement de nom pour des raisons légales et par respect pour le projet Morphe : Morphe Manager Extended devient Patch Manager Extended. C’est la même application, avec le même paquet et la même signature, donc la mise à jour s’installe par-dessus sans désinstaller et sans perdre la configuration. Cette entrée garde la trace du changement et du respect dû au projet d’origine.
+- Patch Manager Extended est un fork indépendant de AlbatrozX qui provient de la base Morphe Manager.
+- PotHelper est peut-être plus nécessaire avec MicroG RE 8.0 ou plus récent ; il reste laissé dans l’application au cas où une application patchée le demanderait encore, mais le parcours automatique ne l’installe plus.
+- Optimisations du parcours débutant, page À propos avec origine et licences, flux de mise à jour `patch-release-stable.json` avec alias `duo-release-stable.json` conservé pour les anciennes versions.
+
+# English
+
+## Patch Manager Extended 2.8.7 — new name, same application
+
+- Renamed for legal reasons and out of respect for the Morphe project: Morphe Manager Extended becomes Patch Manager Extended. It is the same application, with the same package and the same signature, so the update installs over the previous version without uninstalling or losing configuration. This entry records the change and the respect owed to the original project.
+- Patch Manager Extended is an independent AlbatrozX fork that comes from the Morphe Manager base.
+- PotHelper may no longer be necessary with MicroG RE 8.0 or newer; it remains available in the application just in case a patched application still asks for it, but the automatic flow no longer installs it.
+- Beginner-flow optimisations, About page with origin and licences, `patch-release-stable.json` update feed with the `duo-release-stable.json` alias kept for older versions.
+
+# Français
+
 ## Morphe Manager Extended 2.8.6 — un seul écran de téléchargement
 
 - Les deux écrans de téléchargement qui se suivaient sont combinés en un seul : un seul encadré bleu réunit l’information et le petit tutoriel, et un seul appui sur « Télécharger l’APK » ouvre directement la fenêtre internet séparée, à côté de l’application, en mode WebView.

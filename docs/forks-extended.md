@@ -1,8 +1,8 @@
 # Morphe Extended Duo — forks intégrés, séparément
 
-Ordre suivi, vision AlbatrozX : 1) Morphe Manager compilé avec ses forks = nouvelle version Morphe Manager Extended ; 2) en parallèle MicroG RE compilé avec ses forks/maintenance = nouvelle version MicroG RE Extended ; 3) fusion des deux nouvelles versions en une seule grosse nouvelle version Morphe Extended Duo.
+Ordre suivi, vision AlbatrozX : 1) Morphe Manager compilé avec ses forks = nouvelle version Patch Manager Extended ; 2) en parallèle MicroG RE compilé avec ses forks/maintenance = nouvelle version MicroG RE Extended ; 3) fusion des deux nouvelles versions en une seule grosse nouvelle version Morphe Extended Duo.
 
-## 1. Morphe Manager Extended
+## 1. Patch Manager Extended
 
 Base officielle : MorpheApp/morphe-manager 2.12.0 stable, GPL-3.0 + NOTICE (fork marqué différent, nom/logo Morphe non revendiqués).
 

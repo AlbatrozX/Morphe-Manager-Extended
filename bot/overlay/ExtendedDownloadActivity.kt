@@ -23,7 +23,7 @@ import android.widget.Toast
  * après le bouton « Télécharger ». Elle ouvre la page de téléchargement
  * normale : l’utilisateur descend lui-même jusqu’au bouton
  * « Télécharger », appuie dessus manuellement, puis le fichier part dans
- * Téléchargements et Morphe Manager Extended le reprend pour le patch.
+ * Téléchargements et Patch Manager Extended le reprend pour le patch.
  */
 class ExtendedDownloadActivity : Activity() {
     private var webView: WebView? = null
@@ -64,7 +64,7 @@ class ExtendedDownloadActivity : Activity() {
             }
         }
         header.addView(TextView(this).apply {
-            text = "‹ Retour sur Morphe Manager Extended"
+            text = "‹ Retour sur Patch Manager Extended"
             setTextColor(Color.WHITE)
             textSize = 14f
             maxLines = 1
@@ -105,7 +105,7 @@ class ExtendedDownloadActivity : Activity() {
                     .replace(Regex("[^A-Za-z0-9._-]"), "_") + ".$extension"
                 val request = DownloadManager.Request(Uri.parse(downloadUrl)).apply {
                     setTitle("$appName $version".trim())
-                    setDescription("Téléchargement manuel depuis Morphe Manager Extended")
+                    setDescription("Téléchargement manuel depuis Patch Manager Extended")
                     setNotificationVisibility(
                         DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
                     )
@@ -120,7 +120,7 @@ class ExtendedDownloadActivity : Activity() {
                 manager.enqueue(request)
                 Toast.makeText(
                     this@ExtendedDownloadActivity,
-                    "Téléchargement lancé : retour à Morphe Manager Extended, " +
+                    "Téléchargement lancé : retour à Patch Manager Extended, " +
                         "le fichier sera repris automatiquement.",
                     Toast.LENGTH_LONG
                 ).show()

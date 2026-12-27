@@ -1,5 +1,5 @@
 /*
- * Morphe Manager Extended — fork AlbatrozX, non officiel.
+ * Patch Manager Extended — fork AlbatrozX, non officiel.
  * Section MicroG RE intégrée à l'interface Morphe Manager classique :
  * statut, installation de MicroG RE Lite par défaut (projet de AlbatrozX, téléchargée
  * depuis son GitHub avec empreinte SHA-256 vérifiée), MicroG RE officiel embarqué
@@ -99,7 +99,7 @@ private suspend fun latestLite(): Array<String?> = withContext(Dispatchers.IO) {
 
 private const val OFFICIAL_MICROG_CERT_SHA256 = "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7"
 // MicroG RE Lite / Extended signed by AlbatrozX: recognized as a valid variant by
-// Morphe Manager Extended, whether installed from here or manually from Files.
+// Patch Manager Extended, whether installed from here or manually from Files.
 private const val LITE_MICROG_CERT_SHA256 = "9421d43c86a4497bdd3b3d9fe89dcee35f39b18195b31ea5ad16621e31c7af5e"
 private data class MicroGStatus(
     val installed: Boolean,
@@ -153,13 +153,13 @@ private fun openMicroGSettings(context: Context): Boolean =
  * valables quelle que soit la version installée), comme le fait
  * NavDeepLinkBuilder d'AndroidX Navigation. CLEAR_TASK force une création
  * fraîche sans nettoyer la tâche : MainSettingsActivity ne traite les deep
- * links qu'à la création, et MicroG Extended skip le retour direct Morphe Manager Extended.
+ * links qu'à la création, et MicroG Extended skip le retour direct Patch Manager Extended.
  */
 private fun openMicroGDestination(context: Context, vararg destinationNames: String): Boolean {
     val intent = Intent().apply {
         component = ComponentName(MICROG_PKG, MICROG_SETTINGS)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        // Lien symbolique Morphe Manager Extended -> sous-paramètre MicroG précis : retour = Morphe Manager Extended, pas l'accueil MicroG
+        // Lien symbolique Patch Manager Extended -> sous-paramètre MicroG précis : retour = Patch Manager Extended, pas l'accueil MicroG
         // (MicroG Extended masque son accueil quand cet extra est présent).
         putExtra("com.albatrozx.morpheextendedduo.DUO_RETURN", true)
     }
@@ -469,10 +469,12 @@ fun MicroGPage(
     if (showAbout) {
         AlertDialog(
             onDismissRequest = { showAbout = false },
-            title = { Text("À propos de MicroG RE") },
+            title = { Text("À propos de Patch Manager Extended") },
             text = {
                 Text(
-                    "Version installée : ${status.versionName ?: "non installé"}\n" +
+                    "Patch Manager Extended est un fork indépendant de AlbatrozX qui provient de la base Morphe Manager. Il n’est affilié ni à Morphe, ni à microG, ni à Google, ni à YouTube.\n" +
+                        "Licences : GPL-3.0 pour la base Morphe Manager, Apache-2.0 pour MicroG RE.\n" +
+                        "Version MicroG installée : ${status.versionName ?: "non installé"}\n" +
                         "Variante : ${when { status.official -> "MicroG RE officiel reconnu"; status.lite -> "MicroG RE Lite reconnu (signature AlbatrozX)"; status.installed -> "signature inconnue"; else -> "non installé" }}\n" +
                         "" +
                         "Package : $MICROG_PKG\n" +
@@ -638,7 +640,7 @@ fun MicroGPage(
                     Text(
                         text = "Compatibilité binaire : " +
                             if (Build.SUPPORTED_ABIS.contains("arm64-v8a"))
-                                "arm64-v8a détectée, compatible avec Morphe Manager Extended et MicroG RE Lite."
+                                "arm64-v8a détectée, compatible avec Patch Manager Extended et MicroG RE Lite."
                             else
                                 "architecture ${Build.SUPPORTED_ABIS.firstOrNull() ?: "inconnue"}, arm64-v8a non détectée, compatibilité à vérifier avant patchage.",
                         style = MaterialTheme.typography.bodyMedium
@@ -651,7 +653,7 @@ fun MicroGPage(
                     Text(
                         text = "Compatibilité Morphe / patchs : " + when {
                             status.official -> "MicroG RE officiel reconnu, compatible avec les patchs YouTube / YouTube Music."
-                            status.lite -> "MicroG RE Lite reconnue (signature AlbatrozX), application complémentaire liée à Morphe Manager Extended ; si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec Lite : appuie sur « Ignorer », ne désinstalle pas MicroG."
+                            status.lite -> "MicroG RE Lite reconnue (signature AlbatrozX), application complémentaire liée à Patch Manager Extended ; si YouTube patché affiche « Le MicroG installé n’est pas recommandé par Morphe », c’est normal avec Lite : appuie sur « Ignorer », ne désinstalle pas MicroG."
                             status.installed -> "signature ni officielle ni Lite, les patchs YouTube risquent de la rejeter."
                             else -> "aucun MicroG installé, installe MicroG RE Lite ci-dessus avant de patcher YouTube / YouTube Music."
                         },
@@ -676,7 +678,7 @@ fun MicroGPage(
 
             // Extended 2.8.5 : migration sûre depuis les versions officielles.
             // Android décide selon le paquet et la signature, pas selon le nom :
-            // Morphe Manager Extended a un paquet différent de l’officiel, donc
+            // Patch Manager Extended a un paquet différent de l’officiel, donc
             // les deux coexistent sans se remplacer ; MicroG RE Lite a le même
             // paquet que le MicroG RE officiel mais une signature différente,
             // donc Android interdit l’installation par-dessus.
@@ -692,9 +694,9 @@ fun MicroGPage(
                     )
                     Text(
                         if (officialManagerStatus.installed)
-                            "Morphe Manager officiel détecté (${officialManagerStatus.versionName ?: "version inconnue"}) : Morphe Manager Extended s’installe à côté, sans le remplacer et sans effacer sa configuration, parce que les deux applications n’ont pas le même paquet. La configuration de l’officiel reste dans l’officiel : exporte-la ou note-la depuis l’officiel avant de le désinstaller, puis réapplique tes réglages ici. Les mises à jour de Morphe Manager Extended, elles, s’installent bien par-dessus Morphe Manager Extended, sans désinstaller."
+                            "Morphe Manager officiel détecté (${officialManagerStatus.versionName ?: "version inconnue"}) : Patch Manager Extended s’installe à côté, sans le remplacer et sans effacer sa configuration, parce que les deux applications n’ont pas le même paquet. La configuration de l’officiel reste dans l’officiel : exporte-la ou note-la depuis l’officiel avant de le désinstaller, puis réapplique tes réglages ici. Les mises à jour de Patch Manager Extended, elles, s’installent bien par-dessus Patch Manager Extended, sans désinstaller."
                         else
-                            "Morphe Manager officiel non détecté : Morphe Manager Extended s’installe à côté de l’officiel sans le remplacer, parce que les deux applications n’ont pas le même paquet, et ses propres mises à jour s’installent par-dessus lui-même sans désinstaller ni perdre sa configuration.",
+                            "Morphe Manager officiel non détecté : Patch Manager Extended s’installe à côté de l’officiel sans le remplacer, parce que les deux applications n’ont pas le même paquet, et ses propres mises à jour s’installent par-dessus lui-même sans désinstaller ni perdre sa configuration.",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
@@ -730,7 +732,7 @@ fun MicroGPage(
                             val json = optimalConfigJson(context)
                             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             clipboard.setPrimaryClip(ClipData.newPlainText("morphe-manager-extended-config", json))
-                            message = "Configuration de Morphe Manager Extended copiée : colle-la dans un fichier ou une note pour la sauvegarder avant toute désinstallation, puis réimporte-la avec « Importer la configuration » plus bas."
+                            message = "Configuration de Patch Manager Extended copiée : colle-la dans un fichier ou une note pour la sauvegarder avant toute désinstallation, puis réimporte-la avec « Importer la configuration » plus bas."
                         }) {
                             Text("Sauvegarder ma configuration Extended")
                         }
@@ -810,12 +812,12 @@ fun MicroGPage(
                 }
             }
 
-            SettingsSection(title = "PoToken — ancien parcours PotHelper archivé", icon = MaterialSymbols.Rounded.Key) {
+            SettingsSection(title = "PoToken — PotHelper, au cas où", icon = MaterialSymbols.Rounded.Key) {
                 SettingsGroup {
                     InfoRow(
                         MaterialSymbols.Rounded.Info,
                         if (potStatus.installed) "PotHelper installé : ${potStatus.versionName ?: "?"}" else "PotHelper non installé",
-                        "Application officielle Morphe, à côté de MicroG. Utile si une application patchée demande encore un PoToken."
+                        "PotHelper est peut-être plus nécessaire avec MicroG RE 8.0 ou plus récent ; il est laissé ici au cas où une application patchée demanderait encore un PoToken."
                     )
                     SettingsItem(
                         onClick = {
@@ -836,7 +838,7 @@ fun MicroGPage(
                             }
                         },
                         icon = MaterialSymbols.Rounded.Install_mobile,
-                        title = if (potStatus.installed) "PotHelper archivé installé" else "Installer PotHelper archivé (ancien parcours)",
+                        title = if (potStatus.installed) "PotHelper installé" else "Installer PotHelper (au cas où)",
                         subtitle = "Depuis la source officielle MorpheApp/PotHelper, empreinte SHA-256 vérifiée"
                     )
                     if (potStatus.installed) {
@@ -879,7 +881,7 @@ fun MicroGPage(
                     MicroGRow(MaterialSymbols.Rounded.Tune, "Paramètres de l'application", "Langue, apparence, icône et mises à jour") { openDestination("appSettingsFragment") }
                     MicroGRow(
                         MaterialSymbols.Rounded.Info,
-                        "À propos de MicroG RE",
+                        "À propos de Patch Manager Extended",
                         if (status.installed) "Version ${status.versionName ?: "?"}" else "MicroG RE Lite à installer (officiel $EMBEDDED_VERSION en secours avancé)"
                     ) { showAbout = true }
                 }
@@ -919,7 +921,7 @@ fun MicroGPage(
                                     managerPrefs.extendedBoostInstallRam.update(true)
                                     when {
                                         !context.packageManager.canRequestPackageInstalls() -> {
-                                            message = "Étape 1 : autorise l'installation depuis Morphe Manager Extended, puis reviens appuyer sur « Tout préparer »."
+                                            message = "Étape 1 : autorise l'installation depuis Patch Manager Extended, puis reviens appuyer sur « Tout préparer »."
                                             context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                                         }
                                         !readStatus(context).installed -> {
@@ -986,12 +988,12 @@ fun MicroGPage(
             )
             if (showAdvanced) SettingsSection(title = "Intégration système", icon = MaterialSymbols.Rounded.Tune) {
                 SettingsGroup {
-                    MicroGRow(MaterialSymbols.Rounded.Security, "Shizuku : autoriser l'accès", "Autorisation seulement : installation APK classique pour l\u0027instant ; appuie pour ouvrir Shizuku et autoriser Morphe Manager Extended") {
+                    MicroGRow(MaterialSymbols.Rounded.Security, "Shizuku : autoriser l'accès", "Autorisation seulement : installation APK classique pour l\u0027instant ; appuie pour ouvrir Shizuku et autoriser Patch Manager Extended") {
                         val launch = context.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
                         if (launch != null) context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        else message = "Shizuku n'est pas installé : installe Shizuku/Shizuku+, démarre-le, puis reviens autoriser Morphe Manager Extended."
+                        else message = "Shizuku n'est pas installé : installe Shizuku/Shizuku+, démarre-le, puis reviens autoriser Patch Manager Extended."
                     }
-                    MicroGRow(MaterialSymbols.Rounded.Install_mobile, "Installateur d'applications", "Gérer quel installateur Android utilise pour les APK Morphe Manager Extended/MicroG") {
+                    MicroGRow(MaterialSymbols.Rounded.Install_mobile, "Installateur d'applications", "Gérer quel installateur Android utilise pour les APK Patch Manager Extended/MicroG") {
                         runCatching {
                             context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         }.onFailure { message = "Réglage installateur introuvable sur ce système." }

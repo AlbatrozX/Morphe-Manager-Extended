@@ -1,4 +1,4 @@
-name: Bot Morphe Manager Extended automatique
+name: Bot Patch Manager Extended automatique
 on:
   workflow_dispatch:
     inputs:
@@ -142,16 +142,16 @@ jobs:
           APK=$(find upstream/app/build/outputs -name '*.apk' | head -1)
           echo "APK=$APK"
           V=$(head -1 bot/version.txt)
-          cp "$APK" "Morphe-Manager-Extended-$V-unsigned.apk"
-          sha256sum "Morphe-Manager-Extended-$V-unsigned.apk" > SHA256SUMS-unsigned.txt
+          cp "$APK" "Patch-Manager-Extended-$V-unsigned.apk"
+          sha256sum "Patch-Manager-Extended-$V-unsigned.apk" > SHA256SUMS-unsigned.txt
           AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
-          BADGING=$($AAPT dump badging "Morphe-Manager-Extended-$V-unsigned.apk" | head -1)
+          BADGING=$($AAPT dump badging "Patch-Manager-Extended-$V-unsigned.apk" | head -1)
           echo "$BADGING"
           CODE=$(sed -n 2p bot/version.txt)
           echo "$BADGING" | grep -q "package: name='com.albatrozx.morpheextendedduo' versionCode='$CODE' versionName='$V'" || { echo "::error::Paquet ou version de l'APK différent de version.txt"; exit 1; }
           python3 - "$V" <<'PY'
           import sys, zipfile, pathlib
-          v=sys.argv[1]; apk=f"Morphe-Manager-Extended-{v}-unsigned.apk"
+          v=sys.argv[1]; apk=f"Patch-Manager-Extended-{v}-unsigned.apk"
           z=zipfile.ZipFile(apk); names=z.namelist()
           assert "assets/microg/microg-re-extended.apk" in names, "asset MicroG absent"
           assert z.getinfo("assets/microg/microg-re-extended.apk").file_size > 1000000
@@ -160,7 +160,7 @@ jobs:
               assert needle in page, needle
           pill=pathlib.Path("upstream/app/src/main/java/app/morphe/manager/ui/screen/shared/FloatingPillBar.kt").read_text()
           pm=open("bot/patch-microg.py").read()
-          for needle in ["Mise à jour Morphe Manager Extended disponible","Version $it prête à installer","ExtendedDownloadActivity","Petit tutoriel","un seul écran","Télécharger l’APK","pas de menu de choix de version","beginApkSearch(item, recommended?.target?.version)","downloadWindowLauncher","Fenêtre de téléchargement fermée","expertModeUserChosen","mode simple par défaut","appuie sur « Ignorer » et ne désinstalle pas MicroG"]:
+          for needle in ["Mise à jour Patch Manager Extended disponible","Version $it prête à installer","ExtendedDownloadActivity","Petit tutoriel","un seul écran","Télécharger l’APK","pas de menu de choix de version","beginApkSearch(item, recommended?.target?.version)","downloadWindowLauncher","Fenêtre de téléchargement fermée","expertModeUserChosen","mode simple par défaut","appuie sur « Ignorer » et ne désinstalle pas MicroG"]:
               assert needle in pm, needle
           assert "showTutorial" not in pm
           assert "Cortex détecté" not in page and "cortexStatus" not in page
@@ -184,9 +184,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.up.outputs.skip != 'true'
         with:
-          name: morphe-manager-extended-unsigned
+          name: patch-manager-extended-unsigned
           path: |
-            Morphe-Manager-Extended-*-unsigned.apk
+            Patch-Manager-Extended-*-unsigned.apk
 
       - name: Résumé compilation sans secret
         if: steps.up.outputs.skip != 'true'
@@ -212,7 +212,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: morphe-manager-extended-unsigned
+          name: patch-manager-extended-unsigned
       - name: Signer avec la clé stable de AlbatrozX (environnement release seulement)
         env:
           MANAGER_KEYSTORE_BASE64: ${{ secrets.MANAGER_KEYSTORE_BASE64 }}
@@ -226,24 +226,24 @@ jobs:
           umask 077
           printf '%s' "$MANAGER_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/manager.keystore"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$BT/zipalign" -f -p 4 "Morphe-Manager-Extended-$VERSION-unsigned.apk" "$RUNNER_TEMP/aligned.apk"
+          "$BT/zipalign" -f -p 4 "Patch-Manager-Extended-$VERSION-unsigned.apk" "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/manager.keystore" --ks-key-alias "$MANAGER_KEY_ALIAS" \
             --ks-pass env:MANAGER_KEYSTORE_PASSWORD --key-pass env:MANAGER_KEY_PASSWORD \
             --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
-            --out "Morphe-Manager-Extended-$VERSION.apk" "$RUNNER_TEMP/aligned.apk"
-          rm -f "$RUNNER_TEMP/manager.keystore" "$RUNNER_TEMP/aligned.apk" "Morphe-Manager-Extended-$VERSION-unsigned.apk"
-          "$BT/apksigner" verify --verbose --print-certs "Morphe-Manager-Extended-$VERSION.apk" | tee verify.txt
+            --out "Patch-Manager-Extended-$VERSION.apk" "$RUNNER_TEMP/aligned.apk"
+          rm -f "$RUNNER_TEMP/manager.keystore" "$RUNNER_TEMP/aligned.apk" "Patch-Manager-Extended-$VERSION-unsigned.apk"
+          "$BT/apksigner" verify --verbose --print-certs "Patch-Manager-Extended-$VERSION.apk" | tee verify.txt
           grep -qi "SHA-256 digest: 9421d43c86a4497bdd3b3d9fe89dcee35f39b18195b31ea5ad16621e31c7af5e" verify.txt
-          AAPT="$BT/aapt"; BADGING=$("$AAPT" dump badging "Morphe-Manager-Extended-$VERSION.apk" | head -1); echo "$BADGING"
+          AAPT="$BT/aapt"; BADGING=$("$AAPT" dump badging "Patch-Manager-Extended-$VERSION.apk" | head -1); echo "$BADGING"
           echo "$BADGING" | grep -q "package: name='com.albatrozx.morpheextendedduo' versionCode='${{ needs.build.outputs.code }}' versionName='$VERSION'"
-          sha256sum "Morphe-Manager-Extended-$VERSION.apk" > SHA256SUMS.txt
+          sha256sum "Patch-Manager-Extended-$VERSION.apk" > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: needs.build.outputs.publish != 'true'
         with:
-          name: morphe-manager-extended-signed-dry-run
+          name: patch-manager-extended-signed-dry-run
           path: |
-            Morphe-Manager-Extended-*.apk
+            Patch-Manager-Extended-*.apk
             SHA256SUMS.txt
       - name: Publier release, flux OTA et vitrine
         if: needs.build.outputs.publish == 'true'
@@ -255,15 +255,16 @@ jobs:
           MREF: ${{ needs.build.outputs.microg_ref }}
         run: |
           set -euo pipefail
-          APK="Morphe-Manager-Extended-$VERSION.apk"; SIZE=$(stat -c%s "$APK"); SHA=$(cut -d' ' -f1 SHA256SUMS.txt)
+          APK="Patch-Manager-Extended-$VERSION.apk"; SIZE=$(stat -c%s "$APK"); SHA=$(cut -d' ' -f1 SHA256SUMS.txt)
           export APK SIZE SHA
           cat > notes.md <<EOF
           # Français
 
-          Morphe Manager Extended $VERSION, basée sur Morphe Manager officielle $REF et MicroG RE officielle $MREF.
+          Patch Manager Extended $VERSION, fork indépendant de AlbatrozX qui provient de la base Morphe Manager officielle $REF, avec MicroG RE officielle $MREF.
 
+          - Changement de nom pour des raisons légales et par respect pour le projet Morphe : l’application s’appelait auparavant Morphe Manager Extended. C’est la même application, avec le même paquet et la même signature, donc la mise à jour s’installe par-dessus sans désinstaller et sans perdre la configuration. Cette note garde la trace de ce changement et du respect dû au projet d’origine.
           - Modifications établies de AlbatrozX réappliquées automatiquement par le bot.
-          - MicroG RE Lite par défaut, PotHelper archivé seulement en ancien parcours séparé.
+          - MicroG RE Lite par défaut. PotHelper est peut-être plus nécessaire avec MicroG RE 8.0 ou plus récent ; il reste laissé dans l’application au cas où une application patchée le demanderait encore, mais il n’est plus installé par le parcours automatique.
           - Signature stable identique aux versions précédentes : installation par-dessus sans désinstaller.
           - SHA-256 : \`$SHA\`
 
@@ -271,22 +272,23 @@ jobs:
 
           # English
 
-          Morphe Manager Extended $VERSION, based on official Morphe Manager $REF and official MicroG RE $MREF.
+          Patch Manager Extended $VERSION, an independent AlbatrozX fork that comes from the official Morphe Manager $REF base, with official MicroG RE $MREF.
 
+          - Renamed for legal reasons and out of respect for the Morphe project: the application was previously called Morphe Manager Extended. It is the same application, with the same package and the same signature, so the update installs over the previous version without uninstalling or losing configuration. This note records the change and the respect owed to the original project.
           - AlbatrozX's established modifications reapplied automatically by the bot.
-          - MicroG RE Lite by default, archived PotHelper only as a separate legacy option.
+          - MicroG RE Lite by default. PotHelper may no longer be necessary with MicroG RE 8.0 or newer; it remains available in the application just in case a patched application still asks for it, but the automatic flow no longer installs it.
           - Same stable signature as previous versions: installs over them without uninstalling.
           - SHA-256: \`$SHA\`
 
           Established modifications prepared with the help of an AI and tested by AlbatrozX; this version was built and published automatically after bot checks.
           EOF
-          if gh release view "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release upload "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber; gh release edit "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" --title "Morphe Manager Extended $VERSION" --notes-file notes.md; else gh release create "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --title "Morphe Manager Extended $VERSION" --notes-file notes.md; fi
+          if gh release view "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release upload "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber; gh release edit "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" --title "Patch Manager Extended $VERSION" --notes-file notes.md; else gh release create "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --title "Patch Manager Extended $VERSION" --notes-file notes.md; fi
           OLD=$(cat VERSION)
           python3 - <<'PY'
           import json,os,datetime,pathlib
           v=os.environ['VERSION'];sha=os.environ['SHA'];size=int(os.environ['SIZE']);apk=os.environ['APK']
-          data={"created_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"description":f"Morphe Manager Extended {v} — mise à jour automatique depuis Morphe officielle {os.environ['REF']}, modifications établies réappliquées, MicroG RE Lite par défaut.","download_url":f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/manager-v{v}/{apk}","version":v,"sha256":sha,"size":size}
-          for f in ['duo-release-stable.json','duo-release-preview.json']: pathlib.Path(f).write_text(json.dumps(data,ensure_ascii=False)+'\n')
+          data={"created_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"description":f"Patch Manager Extended {v} — fork indépendant qui provient de la base Morphe Manager officielle {os.environ['REF']}, modifications établies réappliquées, MicroG RE Lite par défaut.","download_url":f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/manager-v{v}/{apk}","version":v,"sha256":sha,"size":size}
+          for f in ['patch-release-stable.json','duo-release-stable.json','duo-release-preview.json']: pathlib.Path(f).write_text(json.dumps(data,ensure_ascii=False)+'\n')
           pathlib.Path('VERSION').write_text(v+'\n')
           pathlib.Path('bot/version.txt').write_text(v+'\n'+os.environ['CODE']+'\n')
           pathlib.Path('bot/upstream-refs.txt').write_text(f"morphe={os.environ['REF']}\nmicrog={os.environ['MREF']}\n")
@@ -294,7 +296,7 @@ jobs:
           python3 - <<'PY2'
           import os,pathlib,re,datetime
           old=os.environ.get('OLD','');v=os.environ['VERSION']
-          for f in ['index.html','README.md']:
+          for f in ['index.html','en/index.html','README.md']:
            p=pathlib.Path(f);p.write_text(re.sub(re.escape(old),v,p.read_text())) if old and old!=v else None
           c=pathlib.Path('CHANGELOG.md');txt=c.read_text()
           if f'## {v}' not in txt:
@@ -304,8 +306,8 @@ jobs:
           PY2
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add duo-release-stable.json duo-release-preview.json VERSION SHA256SUMS.txt bot/version.txt bot/upstream-refs.txt index.html README.md CHANGELOG.md sitemap.xml
-          git commit -m "Morphe Manager Extended $VERSION automatique (Morphe $REF, MicroG RE $MREF) [skip ci]"
+          git add patch-release-stable.json duo-release-stable.json duo-release-preview.json en/index.html VERSION SHA256SUMS.txt bot/version.txt bot/upstream-refs.txt index.html README.md CHANGELOG.md sitemap.xml
+          git commit -m "Patch Manager Extended $VERSION automatique (Morphe $REF, MicroG RE $MREF) [skip ci]"
           git fetch origin main; git rebase origin/main; git push origin HEAD:main; gh release edit "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false
   alert:
     name: Alerte visible en cas d'échec
@@ -322,7 +324,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          TITLE="Bot Morphe Manager Extended en échec : vérifier la publication"
+          TITLE="Bot Patch Manager Extended en échec : vérifier la publication"
           BODY="Le bot automatique a échoué. Vérifier si une release brouillon ou partielle existe avant de relancer. Détail : $RUN_URL"
-          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"Bot Morphe Manager Extended en échec\"" --json number --jq '.[0].number // empty')
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"Bot Patch Manager Extended en échec\"" --json number --jq '.[0].number // empty')
           if [ -n "$NUM" ]; then gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"; fi
