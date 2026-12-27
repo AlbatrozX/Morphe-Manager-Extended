@@ -283,7 +283,7 @@ jobs:
           Established modifications prepared with the help of an AI and tested by AlbatrozX; this version was built and published automatically after bot checks.
           EOF
           if gh release view "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release upload "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber; gh release edit "manager-v$VERSION" --repo "$GITHUB_REPOSITORY" --title "Patch Manager Extended $VERSION" --notes-file notes.md; else gh release create "manager-v$VERSION" "$APK" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --title "Patch Manager Extended $VERSION" --notes-file notes.md; fi
-          OLD=$(cat VERSION)
+          OLD=$(cat VERSION); export OLD
           python3 - <<'PY'
           import json,os,datetime,pathlib
           v=os.environ['VERSION'];sha=os.environ['SHA'];size=int(os.environ['SIZE']);apk=os.environ['APK']
