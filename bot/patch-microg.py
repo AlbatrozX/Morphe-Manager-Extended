@@ -99,16 +99,16 @@ print("asset MicroG compresse")
 
 # Self-update Duo : ne jamais télécharger le Morphe Manager officiel
 # (package app.morphe.manager, incompatible avec com.albatrozx.morpheextendedduo).
-# Canal propre Duo sur GitHub AlbatrozX/Morphe-Manager-Extended :
+# Canal propre Duo sur GitHub AlbatrozX/Patch-Manager-Extended :
 # Stable uniquement : les deux constantes pointent le JSON stable Duo.
 # Le repli Morphe API (officiel) est retiré ; repli = releases GitHub Duo.
 patch("app/src/main/java/app/morphe/manager/util/Constants.kt", [
     ('const val MANAGER_REPO_URL = "$MORPHE_GITHUB_URL/morphe-manager"',
-     'const val MANAGER_REPO_URL = "https://$GITHUB_HOST/AlbatrozX/Morphe-Manager-Extended"'),
+     'const val MANAGER_REPO_URL = "https://$GITHUB_HOST/AlbatrozX/Patch-Manager-Extended"'),
     ('const val MANAGER_RELEASE_JSON_URL = "$MANAGER_RAW_URL/main/app-release.json"',
-     'const val MANAGER_RELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Morphe-Manager-Extended/refs/heads/main/patch-release-stable.json"'),
+     'const val MANAGER_RELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Patch-Manager-Extended/refs/heads/main/patch-release-stable.json"'),
     ('const val MANAGER_PRERELEASE_JSON_URL = "$MANAGER_RAW_URL/dev/app-release.json"',
-     'const val MANAGER_PRERELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Morphe-Manager-Extended/refs/heads/main/patch-release-stable.json"'),
+     'const val MANAGER_PRERELEASE_JSON_URL = "https://$GITHUB_RAW_HOST/AlbatrozX/Patch-Manager-Extended/refs/heads/main/patch-release-stable.json"'),
 ])
 
 _rel = root / "app/src/main/java/app/morphe/manager/network/api/ReleaseAPI.kt"
@@ -129,7 +129,7 @@ if _new_fallback not in _rs:
         sys.exit("ancre fallback updater introuvable dans ReleaseAPI.kt")
     _rs = _rs.replace(_old_fallback, _new_fallback, 1)
     _rel.write_text(_rs, encoding="utf-8")
-print("self-update Duo : canal GitHub AlbatrozX/Morphe-Manager-Extended, repli officiel retiré")
+print("self-update Duo : canal GitHub AlbatrozX/Patch-Manager-Extended, repli officiel retiré")
 
 # Annonce mise a jour accueil Extended, comme l'origine : verification au
 # lancement toujours (meme si autoUpdates OFF), bandeau en haut avec la
