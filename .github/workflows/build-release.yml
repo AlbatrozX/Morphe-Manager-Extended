@@ -185,6 +185,7 @@ jobs:
         if: steps.up.outputs.skip != 'true'
         with:
           name: patch-manager-extended-unsigned
+          retention-days: 1
           path: |
             Patch-Manager-Extended-*-unsigned.apk
 
@@ -242,6 +243,7 @@ jobs:
         if: needs.build.outputs.publish != 'true'
         with:
           name: patch-manager-extended-signed-dry-run
+          retention-days: 1
           path: |
             Patch-Manager-Extended-*.apk
             SHA256SUMS.txt
