@@ -641,6 +641,23 @@ patch("app/src/main/java/app/morphe/manager/patcher/runtime/PatcherProcesses.kt"
             }
         }"""),
 ])
+# Morphe v2.13.0 : PatcherProcesses ne reçoit plus PreferencesManager, mais des
+# lambdas injectées par ManagerModule. Brancher le boost sur le même modèle.
+_pp_rel = "app/src/main/java/app/morphe/manager/patcher/runtime/PatcherProcesses.kt"
+_pp_src = (root / _pp_rel).read_text(encoding="utf-8")
+if "prefs.extendedBoostInstallRam.getBlocking()" in _pp_src and "private val prefs" not in _pp_src:
+    patch(_pp_rel, [
+        ("    private val enabledPatchFiles: suspend () -> List<String>\n) {",
+         "    private val enabledPatchFiles: suspend () -> List<String>,\n"
+         "    private val boostEnabled: () -> Boolean\n) {"),
+        ("if (prefs.extendedBoostInstallRam.getBlocking()) {",
+         "if (boostEnabled()) {"),
+    ])
+    patch("app/src/main/java/app/morphe/manager/di/ManagerModule.kt", [
+        ("            enabledPatchFiles = { get<PatchBundleRepository>().awaitPatchFiles(enabledOnly = true).values.toList() }\n",
+         "            enabledPatchFiles = { get<PatchBundleRepository>().awaitPatchFiles(enabledOnly = true).values.toList() },\n"
+         "            boostEnabled = get<PreferencesManager>().extendedBoostInstallRam::getBlocking\n"),
+    ])
 patch("app/src/main/java/app/morphe/manager/di/HttpModule.kt", [
     ("import app.morphe.manager.data.platform.Filesystem",
      "import app.morphe.manager.data.platform.Filesystem\nimport app.morphe.manager.domain.manager.PreferencesManager"),
