@@ -81,7 +81,7 @@ jobs:
         run: git clone --depth 1 --branch "${{ steps.up.outputs.ref }}" https://github.com/MorpheApp/morphe-manager.git upstream
       - name: Cache persistant Gradle + JVM embarquee (petites modifications = incremental)
         if: steps.up.outputs.skip != 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
