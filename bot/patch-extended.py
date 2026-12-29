@@ -563,7 +563,7 @@ def bundle_metadata_parallel(src):
     if "parallelMapNotNull" in src:
         return src
     fail_rx = re.compile(r"\bval\s+failures\s*=\s*mutableListOf<Pair<Int,\s*Throwable>>\(\)")
-    map_rx = re.compile(r"(\bval\s+metadata\s*=\s*map\.)mapNotNull(\s*\{\s*\(bundle,\s*src\)\s*->)")
+    map_rx = re.compile(r"(\bval\s+metadata\s*=\s*map\.)mapNotNull(\s*\{\s*[\(\[]bundle,\s*src[\)\]]\s*->)")
     if len(fail_rx.findall(src)) != 1 or len(map_rx.findall(src)) != 1:
         return None
     out = fail_rx.sub("val failures = java.util.Collections.synchronizedList(mutableListOf<Pair<Int, Throwable>>())", src)
