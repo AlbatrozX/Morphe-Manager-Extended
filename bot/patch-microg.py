@@ -381,16 +381,33 @@ print("indication MicroG cartes YouTube/YouTube Music")
 #    expose en amont : les threads compilateur JVM sont deja regles (cores-1,
 #    plafond 3, mesures amont), on n'y touche pas.
 
-patch("app/src/main/java/app/morphe/manager/ui/screen/home/PatchingFlowDialogs.kt", [
-    ("        title = stringResource(R.string.home_apk_availability_title),",
-     '        title = if (isExpertMode) "Choisir la version à patcher" else "Version recommandée sélectionnée",'),
-    ("                    primaryText = stringResource(R.string.home_apk_availability_find),",
-     '                    primaryText = "Télécharger la version recommandée" +\n'
-     '                        ((selectedDownloadVersion?.target?.version ?: recommendedVersion?.version)\n'
-     '                            ?.let { " $it" } ?: ""),'),
-    ("                    secondaryText = stringResource(R.string.home_apk_availability_have),",
-     '                    secondaryText = "J\'ai déjà l\'APK",'),
-])
+_patching_flow = "app/src/main/java/app/morphe/manager/ui/screen/home/PatchingFlowDialogs.kt"
+_patching_flow_src = (root / _patching_flow).read_text(encoding="utf-8")
+_title_pair = ("        title = stringResource(R.string.home_apk_availability_title),",
+     '        title = if (isExpertMode) "Choisir la version à patcher" else "Version recommandée sélectionnée",')
+if "primaryText = stringResource(R.string.home_apk_availability_find)" in _patching_flow_src:
+    patch(_patching_flow, [
+        _title_pair,
+        ("                    primaryText = stringResource(R.string.home_apk_availability_find),",
+         '                    primaryText = "Télécharger la version recommandée" +\n'
+         '                        ((selectedDownloadVersion?.target?.version ?: recommendedVersion?.version)\n'
+         '                            ?.let { " $it" } ?: ""),'),
+        ("                    secondaryText = stringResource(R.string.home_apk_availability_have),",
+         '                    secondaryText = "J\'ai déjà l\'APK",'),
+    ])
+elif "text = stringResource(R.string.home_apk_availability_find)" in _patching_flow_src:
+    # Morphe v2.13.0 : AppDialogButtonRow remplacé par DialogAction.
+    patch(_patching_flow, [
+        _title_pair,
+        ("                text = stringResource(R.string.home_apk_availability_find),",
+         '                text = "Télécharger la version recommandée" +\n'
+         '                    ((selectedDownloadVersion?.target?.version ?: recommendedVersion?.version)\n'
+         '                        ?.let { " $it" } ?: ""),'),
+        ("                text = stringResource(R.string.home_apk_availability_have),",
+         '                text = "J\'ai déjà l\'APK",'),
+    ])
+elif "Télécharger la version recommandée" not in _patching_flow_src:
+    sys.exit("ancre PatchingFlowDialogs introuvable : ni primaryText ni DialogAction")
 print("menu « Besoin d’aide » supprimé, version recommandée en un clic (Extended 2.8.1)")
 
 # Extended 2.8.2 : menu "Choisir la version a patcher" supprime toujours,
