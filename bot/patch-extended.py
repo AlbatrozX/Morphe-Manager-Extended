@@ -2055,6 +2055,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 
@@ -2077,7 +2078,13 @@ fun FullScreenPanel(
     LaunchedEffect(visible) {
         if (visible) backProgress.snapTo(0f)
     }
-    PredictiveBackSlideHandler(backProgress, enabled = visible, onBack = onBack)
+    // Morphe v2.14.0 : le geste de retour prédictif passe par BackGestureHandler.
+    BackGestureHandler(
+        enabled = visible,
+        onDrag = { backProgress.snapTo(it) },
+        onCancel = { backProgress.snapTo(0f) },
+        onBack = onBack
+    )
 
     AnimatedVisibility(
         visible = visible,
@@ -2090,7 +2097,7 @@ fun FullScreenPanel(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .predictiveBackSlide(backProgress),
+                .graphicsLayer { translationY = backProgress.value * size.height },
             color = background,
             contentColor = contentColorFor(background)
         ) {
