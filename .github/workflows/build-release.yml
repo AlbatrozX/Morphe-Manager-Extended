@@ -34,7 +34,7 @@ jobs:
       code: ${{ steps.up.outputs.code }}
       publish: ${{ steps.up.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Résoudre la version amont
@@ -213,7 +213,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           name: patch-manager-extended-unsigned
