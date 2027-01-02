@@ -1,6 +1,6 @@
 # Français
 
-**Patch Manager Extended 2.8.7 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, PotHelper laissé au cas où, patchs preview sélectionnables**
+**Patch Manager Extended 2.8.8 — Morphe stable, MicroG RE Lite par défaut, MicroG RE officiel embarqué en secours, PotHelper laissé au cas où, patchs preview sélectionnables**
 
 Préparé avec l'aide d'une IA et testé par moi-même.
 
@@ -51,7 +51,7 @@ Certificat de signature AlbatrozX (Manager et Lite) : `9421d43c86a4497bdd3b3d9fe
 
 # English
 
-**Patch Manager Extended 2.8.7 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, PotHelper kept just in case, selectable preview patches**
+**Patch Manager Extended 2.8.8 — stable Morphe, MicroG RE Lite by default, embedded official MicroG RE as fallback, PotHelper kept just in case, selectable preview patches**
 
 Prepared with the help of an AI and tested by myself.
 

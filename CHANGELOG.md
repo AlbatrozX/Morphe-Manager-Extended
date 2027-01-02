@@ -1,5 +1,17 @@
 # Français
 
+## 2.8.8 — 2027-01-02
+
+- Mise à jour automatique vers la base officielle stable, modifications établies réappliquées et contrôles du bot réussis.
+
+# English
+
+## 2.8.8 — 2027-01-02
+
+- Automatic update to the stable official base, established modifications reapplied and bot checks passed.
+
+# Français
+
 ## 2.8.7 — 2026-12-27
 
 - Mise à jour automatique vers la base officielle stable, modifications établies réappliquées et contrôles du bot réussis.
