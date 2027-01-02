@@ -138,15 +138,21 @@ patch("app/src/main/java/app/morphe/manager/ui/viewmodel/HomeViewModel.kt", [
     ("            if (prefs.autoUpdates.get().checksOnLaunch) checkForManagerUpdates()\n",
      "            // Extended : annonce de mise à jour sur l’accueil, vérification au lancement toujours.\n            checkForManagerUpdates()\n"),
 ])
+# Morphe v2.14.0 : l\'état de mise à jour du manager est un objet dédié
+# (ManagerUpdateAlertState) et sa carte vit dans HomeAlertCards.kt.
 patch("app/src/main/java/app/morphe/manager/ui/screen/home/HomeNotifications.kt", [
-    ("    val managerUpdate: AlertState,\n",
-     "    val managerUpdate: AlertState,\n    val managerUpdateVersion: String? = null,\n"),
-    ("            title = stringResource(R.string.home_update_available),\n            subtitle = stringResource(R.string.home_update_available_subtitle)\n",
-     "            title = \"Mise à jour Patch Manager Extended disponible\",\n            subtitle = notifications.managerUpdateVersion?.let { \"Version $it prête à installer\" } ?: stringResource(R.string.home_update_available_subtitle)\n"),
+    ("    val waitingForNetwork: Boolean\n)\n\n/** Transient",
+     "    val waitingForNetwork: Boolean,\n    val version: String? = null\n)\n\n/** Transient"),
+])
+patch("app/src/main/java/app/morphe/manager/ui/screen/home/HomeAlertCards.kt", [
+    ("        title = stringResource(\n            when {\n                update.failed -> R.string.home_update_error\n                download != null -> R.string.downloading_manager_update\n                installing -> R.string.installing_manager_update\n                else -> R.string.home_update_available\n            }\n        ),\n",
+     "        title = if (!update.failed && download == null && !installing) \"Mise à jour Patch Manager Extended disponible\" else stringResource(\n            when {\n                update.failed -> R.string.home_update_error\n                download != null -> R.string.downloading_manager_update\n                installing -> R.string.installing_manager_update\n                else -> R.string.home_update_available\n            }\n        ),\n"),
+    ("            update.stage == UpdateViewModel.State.CAN_INSTALL -> stringResource(R.string.home_update_available_subtitle)\n",
+     "            update.stage == UpdateViewModel.State.CAN_INSTALL -> update.version?.let { \"Version $it prête à installer\" } ?: stringResource(R.string.home_update_available_subtitle)\n"),
 ])
 patch("app/src/main/java/app/morphe/manager/ui/screen/HomeScreen.kt", [
-    ("        ) { showUpdateDetailsDialog.value = true },\n",
-     "        ) { showUpdateDetailsDialog.value = true },\n        managerUpdateVersion = homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty),\n"),
+    ("            waitingForNetwork = managerDownloadWaiting\n        ),\n",
+     "            waitingForNetwork = managerDownloadWaiting,\n            version = homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty)\n        ),\n"),
 ])
 print("annonce de mise à jour sur l’accueil Extended (version affichée, vérification au lancement)")
 
