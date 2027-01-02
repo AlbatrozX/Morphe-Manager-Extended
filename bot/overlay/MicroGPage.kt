@@ -23,6 +23,7 @@ import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -364,13 +365,13 @@ private fun applyConfigJson(context: Context, text: String): Boolean = runCatchi
 
 @Composable
 fun MicroGPage(
+    scrollState: ScrollState,
     bottomBarHeight: Dp,
     modifier: Modifier = Modifier,
     onHeaderHeightChange: (Dp) -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val scrollState = rememberScrollState()
     var status by remember { mutableStateOf(readStatus(context)) }
     var oldStatus by remember { mutableStateOf(readStatus(context, OLD_MICROG_PKG)) }
     var potStatus by remember { mutableStateOf(readStatus(context, POT_HELPER_PKG)) }
@@ -487,24 +488,16 @@ fun MicroGPage(
         )
     }
 
-    PinnedHeaderPage(
+    // Morphe v2.14.0 : PageScaffold + PageScrollColumn (barre de défilement
+    // et retour en haut gérés par l’amont).
+    PageScaffold(
         header = { PageHeader(title = "MicroG RE", subtitle = "Paramètres MicroG") },
-        scrollState = scrollState,
         modifier = modifier,
+        bottomInsets = WindowInsets(bottom = bottomBarHeight),
         onHeaderHeightChange = onHeaderHeightChange
-    ) { insets ->
-        SettingsColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScrollFade(scrollState)
-                .verticalScroll(scrollState)
-                .padding(
-                    start = insets.horizontal,
-                    top = insets.top + Defaults.SpaceMedium,
-                    end = insets.horizontal,
-                    bottom = bottomBarHeight + Defaults.SpaceLarge
-                )
-        ) {
+    ) {
+        PageScrollColumn(state = scrollState) {
+        SettingsColumn {
             // Carte statut, dans le graphique Morphe (dégradé comme les cartes d'applications)
             Box(
                 modifier = Modifier
@@ -1021,11 +1014,7 @@ fun MicroGPage(
             }
 
         }
-        ListScrollbar(
-            scrollState = scrollState,
-            modifier = Modifier.padding(insets.scrollbarPadding(bottom = bottomBarHeight))
-        )
-        ScrollToTopButton(scrollState = scrollState, extraBottomPadding = bottomBarHeight)
+        }
     }
 }
 
