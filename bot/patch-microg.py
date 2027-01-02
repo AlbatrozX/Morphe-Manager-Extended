@@ -209,7 +209,7 @@ _us = _upd.read_text(encoding="utf-8")
 if "Extended Duo : toggle preversions natif masque" not in _us:
     import re as _re2
     _us2 = _re2.sub(
-        r"    DialogHost\(visible = showPrereleaseWarning\.value\) \{.*?\n    \}\n\n    // Use manager prereleases toggle\n    SettingsSwitchItem\(.*?\n    \)\n",
+        r"    (?:DialogHost\(visible = showPrereleaseWarning\.value\) \{|if \(showPrereleaseWarning\.value\) \{).*?\n    \}\n\n    // Use manager prereleases toggle\n    SettingsSwitchItem\(.*?\n    \)\n",
         "    // Extended Duo : toggle preversions manager masque, applications stables, patchs preview dans Sources.\n",
         _us, flags=_re2.S)
     if _us2 == _us:
