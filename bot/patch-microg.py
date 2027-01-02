@@ -388,6 +388,9 @@ print("indication MicroG cartes YouTube/YouTube Music")
 #    plafond 3, mesures amont), on n'y touche pas.
 
 _patching_flow = "app/src/main/java/app/morphe/manager/ui/screen/home/PatchingFlowDialogs.kt"
+if not (root / _patching_flow).exists():
+    # Morphe v2.14.0 : l\'écran de choix de l\'APK vit dans ApkSourceScreen.kt.
+    _patching_flow = "app/src/main/java/app/morphe/manager/ui/screen/home/ApkSourceScreen.kt"
 _patching_flow_src = (root / _patching_flow).read_text(encoding="utf-8")
 _title_pair = ("        title = stringResource(R.string.home_apk_availability_title),",
      '        title = if (isExpertMode) "Choisir la version à patcher" else "Version recommandée sélectionnée",')
@@ -400,6 +403,16 @@ if "primaryText = stringResource(R.string.home_apk_availability_find)" in _patch
          '                            ?.let { " $it" } ?: ""),'),
         ("                    secondaryText = stringResource(R.string.home_apk_availability_have),",
          '                    secondaryText = "J\'ai déjà l\'APK",'),
+    ])
+elif "ApkSourceScreen" in _patching_flow and "text = stringResource(R.string.home_apk_availability_find)" in _patching_flow_src:
+    # Morphe v2.14.0 : ButtonAction, version demandée portée par la requête.
+    patch(_patching_flow, [
+        _title_pair,
+        ("                text = stringResource(R.string.home_apk_availability_find),",
+         '                text = "Télécharger la version recommandée" +\n'
+         '                    (request.requestedVersion?.let { " $it" } ?: ""),'),
+        ("                text = stringResource(R.string.home_apk_availability_have),",
+         '                text = "J\'ai déjà l\'APK",'),
     ])
 elif "text = stringResource(R.string.home_apk_availability_find)" in _patching_flow_src:
     # Morphe v2.13.0 : AppDialogButtonRow remplacé par DialogAction.
