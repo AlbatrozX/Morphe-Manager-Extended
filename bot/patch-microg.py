@@ -436,44 +436,26 @@ print("menu « Besoin d’aide » supprimé, version recommandée en un clic (Ex
 patch("app/src/main/java/app/morphe/manager/ui/viewmodel/PatchFlow.kt", [
     ("        val shouldAutoUseSaved = !expertMode &&\n",
      "        val shouldAutoUseSaved =\n"),
+    # Morphe v2.14.0 : écran source dédié, téléchargement direct sans menu version.
     ("""        if (shouldAutoUseSaved) {
-            // Skip dialog and use saved APK directly
-            handleSavedApkSelection()
+            useSavedApk()
         } else {
-            // Show dialog
-            dialogs.advanceTo(HomeDialog.ApkAvailability)
+            advanceTo(Screen.ApkSource())
         }""",
      """        if (shouldAutoUseSaved) {
-            // Skip dialog and use saved APK directly
-            handleSavedApkSelection()
+            useSavedApk()
         } else {
             // Extended : pas de menu de choix de version, directement
-            // l'etape telecharger la version recommandee.
-            showDownloadInstructions()
+            // l'étape télécharger la version recommandée.
+            openDownload()
         }"""),
-    ("""        dialogs.advanceTo(HomeDialog.ApkAvailability)
-    }
-
-    /**
-     * Loads all user-installed apps""",
-     """        // Extended : retour direct a l'etape telechargement, pas de menu version.
-        showDownloadInstructions()
-    }
-
-    /**
-     * Loads all user-installed apps"""),
 ])
 patch("app/src/main/java/app/morphe/manager/ui/viewmodel/BatchPatcherViewModel.kt", [
-    ("""        // Takes over from the source question it may follow, which stays up until now
-        sourcePick = null
-        apkChoice = choice
-""",
-     """        // Extended : pas de menu de choix de version en file non plus,
-        // directement l'etape telecharger la version recommandee.
-        sourcePick = null
-        apkChoice = choice
-        beginApkSearch(item, recommended?.target?.version)
-"""),
+    # Morphe v2.14.0 : le choix d'APK en file passe par showApkChoice.
+    ("        advanceTo(Screen.ApkSource(queue))\n",
+     "        // Extended : pas de menu de choix de version en file non plus,\n"
+     "        // directement l'étape télécharger la version recommandée.\n"
+     "        openDownload()\n"),
 ])
 print("menu « Choisir la version » supprimé toujours, téléchargement de la version recommandée direct (Extended 2.8.2)")
 
@@ -524,8 +506,8 @@ patch("app/src/main/java/app/morphe/manager/ui/viewmodel/PatchFlow.kt", [
      "            current.packageName?.let { downloadedApk.expect(it, current.requestedVersion) }"),
 ])
 patch("app/src/main/java/app/morphe/manager/ui/viewmodel/BatchPatcherViewModel.kt", [
-    ("            downloadedApk.expect(search.item.packageName)",
-     "            downloadedApk.expect(search.item.packageName, search.version)"),
+    ("            downloadedApk.expect(choice.item.packageName)",
+     "            downloadedApk.expect(choice.item.packageName, choice.requestedVersion)"),
 ])
 print("reutilisation APK Telechargements meme package + meme version (Extended 2.8.1)")
 
@@ -687,7 +669,7 @@ patch("app/src/main/java/app/morphe/manager/di/HttpModule.kt", [
      "        .cache(Cache(fs.httpCacheDir.also { it.mkdirs() }, 1024L * 1024 * if (prefs.extendedBoostInstallRam.getBlocking()) 150 else 100))"),
 ])
 # Caches un peu augmentes + tampon installateur.
-patch("app/src/main/java/app/morphe/manager/ui/screen/shared/FilePicker.kt", [
+patch("app/src/main/java/app/morphe/manager/ui/screen/shared/FilePickerScreen.kt", [
     ("private val apkPackageInfoCache = LruCache<String, PackageInfo>(100)",
      "private val apkPackageInfoCache = LruCache<String, PackageInfo>(150)"),
     ("private val imageThumbnailCache = LruCache<String, ImageBitmap>(30)",
