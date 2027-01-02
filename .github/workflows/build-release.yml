@@ -184,7 +184,7 @@ jobs:
           assert not any("Cortex détecté" in f.read_text(encoding="utf-8", errors="ignore") for f in src.rglob("*.kt")), "mention Cortex détecté dans les sources"
           print("cohérence OK", v, len(names))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.up.outputs.skip != 'true'
         with:
           name: patch-manager-extended-unsigned
@@ -242,7 +242,7 @@ jobs:
           echo "$BADGING" | grep -q "package: name='com.albatrozx.morpheextendedduo' versionCode='${{ needs.build.outputs.code }}' versionName='$VERSION'"
           sha256sum "Patch-Manager-Extended-$VERSION.apk" > SHA256SUMS.txt
           cat SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: needs.build.outputs.publish != 'true'
         with:
           name: patch-manager-extended-signed-dry-run
