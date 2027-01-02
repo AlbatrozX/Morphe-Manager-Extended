@@ -306,7 +306,14 @@ def add_last_param(src, m, f, text, marker):
     end = len(region.rstrip())
     ls = region.rfind("\n", 0, end) + 1
     if ls == 0 and "\n" not in region[:end]:
-        return None
+        # Morphe v2.14.0 : signature sur une seule ligne, le paramètre s'ajoute à la fin
+        if not region[:end].strip():
+            return None
+        flat = " ".join(text.split()).rstrip(",")
+        at = f.lp + 1 + end
+        if region[end - 1] == ",":
+            return src[:at] + " " + flat + "," + src[at:]
+        return src[:at] + ", " + flat + src[at:]
     last = region[ls:end]
     if not re.match(r"\s*(?:vararg\s+|noinline\s+|crossinline\s+)?\w+\s*:", last):
         return None
@@ -2400,7 +2407,8 @@ def _wrap_form_block(src):
             continue
         bo = rp + t.end()
         bc = match_close(m, bo)
-        if bc > 0 and "AppDialogButtonRow" in m[bo:bc]:
+        # Morphe v2.14.0 : AppDialogButtonRow est renommé en AppButtonRow
+        if bc > 0 and re.search(r"\bApp(?:Dialog)?ButtonRow\b", m[bo:bc]):
             ends.append(bc)
     if len(ends) != 1:
         return None
@@ -2439,8 +2447,9 @@ def add_panel_full(src):
                       "Arrangement.spacedBy(Defaults.SpaceMedium)"))
     steps += [
         # The title moves into the form, leaving only the icons up top
-        (r"\bPanelHeader\(\s*title\s*=\s*\{\s*PanelTitle\(\s*text\s*=\s*stringResource\(R\.string\.sources_dialog_add_source\)\s*\)\s*\}\s*\)",
-         "PanelHeader(title = {})"),
+        # Morphe v2.14.0 : PanelHeader reçoit aussi onClose, seul le titre est vidé
+        (r"\btitle\s*=\s*\{\s*PanelTitle\(\s*text\s*=\s*stringResource\(R\.string\.sources_dialog_add_source\)\s*\)\s*\}",
+         "title = {}"),
         (r"^([ \t]*)PendingSources\(",
          "\\1FullScreenPanelTitle(text = stringResource(R.string.sources_dialog_add_source))\n\\1PendingSources("),
     ]
