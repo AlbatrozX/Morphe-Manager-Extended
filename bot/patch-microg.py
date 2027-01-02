@@ -853,28 +853,48 @@ internal fun DialogHostScope.DownloadInstructionsDialog(
 '''
 
 # Téléchargement manuel : fenêtre WebView séparée, à côté de l’application.
-_dl = root / "app/src/main/java/app/morphe/manager/ui/screen/home/DownloadInstructions.kt"
-_ds = _dl.read_text(encoding="utf-8")
-if "ExtendedAutomaticDownload" not in _ds:
-    for old, new in [
-        ("import android.os.Build",
-         "import android.os.Build"),
-        ("import androidx.compose.material3.HorizontalDivider",
-         "import androidx.compose.material3.HorizontalDivider\nimport androidx.compose.material3.LinearProgressIndicator"),
-        ("import androidx.compose.ui.platform.LocalUriHandler",
-         "import androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.platform.LocalUriHandler"),
-        ("import app.morphe.manager.domain.manager.ApkDownloadSource",
-         "import app.morphe.manager.domain.apk.DownloadedApkFinder\nimport app.morphe.manager.domain.manager.ApkDownloadSource"),
-        ("import org.koin.compose.koinInject",
-         "import kotlinx.coroutines.delay\nimport org.koin.compose.koinInject"),
-    ]:
-        if old not in _ds:
-            sys.exit(f"ancre import DownloadInstructions introuvable: {old[:70]!r}")
-        _ds = _ds.replace(old, new, 1)
-    _start = _ds.find("/**\n * Dialog 2: Download instructions dialog.")
-    _end = _ds.find("/**\n * Redraws the button")
-    if _start < 0 or _end < 0 or _end <= _start:
-        sys.exit("ancre Dialog 2 DownloadInstructions introuvable")
-    _ds = _ds[:_start] + EXTENDED_DOWNLOAD_DIALOG + "\n" + _ds[_end:]
-    _dl.write_text(_ds, encoding="utf-8")
+# Morphe v2.14.0 : le dialogue DownloadInstructions devient l’écran
+# ApkDownloadScreen ; on y branche la fenêtre Extended et la réutilisation
+# locale, en gardant le parcours amont (étapes, aides, copie du lien).
+patch("app/src/main/java/app/morphe/manager/ui/screen/home/ApkDownloadScreen.kt", [
+    ("import androidx.compose.ui.platform.LocalUriHandler",
+     "import androidx.compose.ui.platform.LocalContext\nimport androidx.compose.ui.platform.LocalUriHandler"),
+    ("import app.morphe.manager.domain.manager.ApkDownloadSource",
+     "import app.morphe.manager.domain.apk.DownloadedApkFinder\nimport app.morphe.manager.domain.manager.ApkDownloadSource"),
+    ("    val openLink = { setup.leaveForDownload { url -> runCatching { uriHandler.openUri(url) }.isSuccess } }\n",
+     "    // Extended : réutilisation locale d’abord, puis fenêtre WebView séparée.\n"
+     "    val context = LocalContext.current\n"
+     "    val finder: DownloadedApkFinder = koinInject()\n"
+     "    var localChecked by rememberSaveable { mutableStateOf(false) }\n"
+     "    LaunchedEffect(request.downloadUrl) {\n"
+     "        if (!localChecked && request.downloadUrl != null) {\n"
+     "            localChecked = true\n"
+     "            val existing = request.packageName?.let { finder.find(it, 0L, requestedVersion) }\n"
+     "            if (existing != null) setup.leaveForDownload { true }\n"
+     "        }\n"
+     "    }\n"
+     "    val downloadWindowLauncher = androidx.activity.compose.rememberLauncherForActivityResult(\n"
+     "        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()\n"
+     "    ) { result ->\n"
+     "        if (result.resultCode == android.app.Activity.RESULT_OK) {\n"
+     "            setup.leaveForDownload { true }\n"
+     "        }\n"
+     "    }\n"
+     "    val openLink = {\n"
+     "        val url = request.downloadUrl\n"
+     "        if (url != null) {\n"
+     "            downloadWindowLauncher.launch(\n"
+     "                android.content.Intent(context, ExtendedDownloadActivity::class.java).apply {\n"
+     "                    putExtra(ExtendedDownloadActivity.EXTRA_URL, url)\n"
+     "                    putExtra(ExtendedDownloadActivity.EXTRA_APP_NAME, request.appName)\n"
+     "                    putExtra(ExtendedDownloadActivity.EXTRA_VERSION, requestedVersion.orEmpty())\n"
+     "                }\n"
+     "            )\n"
+     "        }\n"
+     "    }\n"),
+    ("        title = stringResource(R.string.home_download_instructions_title),\n",
+     "        title = \"Télécharger la version recommandée\",\n"),
+    ("                        text = stringResource(\n                            R.string.home_download_instructions_continue_to,\n                            source.destinationLabel()\n                        ),\n",
+     "                        text = \"Télécharger l’APK\",\n"),
+])
 print("téléchargement manuel en fenêtre séparée + réutilisation locale (Extended 2.8.4)")
