@@ -84,10 +84,15 @@ patch("app/src/main/res/values/strings.xml", [
 patch("app/src/main/java/app/morphe/manager/ui/screen/HomeScreen.kt", [
     ("import app.morphe.manager.ui.screen.settings.SettingsPage",
      "import app.morphe.manager.ui.screen.microg.MicroGPage\nimport app.morphe.manager.ui.screen.settings.SettingsPage"),
+    ("    val settingsScroll = rememberScrollState()\n",
+     "    val settingsScroll = rememberScrollState()\n    val microgScroll = rememberScrollState()\n"),
+    ("                MainPage.SETTINGS -> settingsScroll\n",
+     "                MainPage.MICROG -> microgScroll\n                MainPage.SETTINGS -> settingsScroll\n"),
     ("                MainPage.SETTINGS -> false\n",
      "                MainPage.MICROG -> false\n                MainPage.SETTINGS -> false\n"),
     ("            MainPage.SETTINGS -> SettingsPage(",
      "            MainPage.MICROG -> MicroGPage(\n"
+     "                scrollState = microgScroll,\n"
      "                bottomBarHeight = bottomBarHeight,\n"
      "                onHeaderHeightChange = { pageHeaderHeights[MainPage.MICROG] = it }\n"
      "            )\n\n"
@@ -312,14 +317,17 @@ if "Extended : bouton Select APK adaptatif" not in _as:
 print("bouton Select APK adaptatif")
 
 # Marges horizontales de la barre réduites sur téléphone (4 onglets + trailing).
-_nav = root / "app/src/main/java/app/morphe/manager/ui/screen/shared/MainNavigation.kt"
-_ns = _nav.read_text(encoding="utf-8")
-if "Extended : marges barre basse réduites" not in _ns:
-    if "                                trailing = trailingAction\n" not in _ns:
-        sys.exit("ancre trailing MainNavigation introuvable")
-    _ns = _ns.replace("                                trailing = trailingAction\n",
-        "                                trailing = trailingAction,\n                                horizontalPadding = 8.dp // Extended : marges barre basse réduites\n", 1)
-    _nav.write_text(_ns, encoding="utf-8")
+# Morphe v2.14.0 : FloatingPillBar n\'a plus de paramètre horizontalPadding,
+# la marge vient de contentPadding, réduite ici à 8 dp.
+_pillbar = root / "app/src/main/java/app/morphe/manager/ui/screen/shared/FloatingPillBar.kt"
+_pbs = _pillbar.read_text(encoding="utf-8")
+if "Extended : marges barre basse réduites" not in _pbs:
+    _anchor = ".padding(horizontal = rememberWindowSize().contentPadding)"
+    if _anchor not in _pbs:
+        sys.exit("ancre marges FloatingPillBar introuvable")
+    _pbs = _pbs.replace(_anchor,
+        ".padding(horizontal = 8.dp) // Extended : marges barre basse réduites", 1)
+    _pillbar.write_text(_pbs, encoding="utf-8")
 print("marges barre basse réduites")
 
 # Indication MicroG sur les cartes YouTube / YouTube Music :
