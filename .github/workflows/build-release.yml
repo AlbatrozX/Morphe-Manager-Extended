@@ -163,7 +163,7 @@ jobs:
               assert needle in page, needle
           pill=pathlib.Path("upstream/app/src/main/java/app/morphe/manager/ui/screen/shared/FloatingPillBar.kt").read_text()
           pm=open("bot/patch-microg.py").read()
-          for needle in ["Mise à jour Patch Manager Extended disponible","Version $it prête à installer","ExtendedDownloadActivity","Petit tutoriel","un seul écran","Télécharger l’APK","pas de menu de choix de version","beginApkSearch(item, recommended?.target?.version)","downloadWindowLauncher","Fenêtre de téléchargement fermée","expertModeUserChosen","mode simple par défaut","appuie sur « Ignorer » et ne désinstalle pas MicroG"]:
+          for needle in ["Mise à jour Patch Manager Extended disponible","Version $it prête à installer","ExtendedDownloadActivity","Petit tutoriel","un seul écran","Télécharger l’APK","pas de menu de choix de version","directement l'étape télécharger la version recommandée","downloadWindowLauncher","Fenêtre de téléchargement fermée","expertModeUserChosen","mode simple par défaut","appuie sur « Ignorer » et ne désinstalle pas MicroG"]:
               assert needle in pm, needle
           assert "showTutorial" not in pm
           assert "Cortex détecté" not in page and "cortexStatus" not in page
